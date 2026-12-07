@@ -1,9 +1,8 @@
-from sqlalchemy import create_engine, select
-from sqlalchemy.orm import Session
-
 from app.database.postgres import Base
 from app.documents.registry import DocumentRegistry
 from app.models.documents import Document, DocumentAudit, DocumentRelationship
+from sqlalchemy import create_engine, select
+from sqlalchemy.orm import Session
 
 
 def build_session():
