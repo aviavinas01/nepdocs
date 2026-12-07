@@ -2,19 +2,20 @@ import hashlib
 import uuid
 from pathlib import Path
 
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database.postgres import SessionLocal
 from app.documents.registry import DocumentRegistry
 from app.models.documents import DocumentStatus
+from app.security import require_admin_key
 
 router = APIRouter(tags=["documents"])
 MAX_UPLOAD_SIZE = 20 * 1024 * 1024
 RAW_DIRECTORY = Path(__file__).resolve().parents[3] / "data" / "raw"
 
 
-@router.post("/documents/upload")
+@router.post("/documents/upload", dependencies=[Depends(require_admin_key)])
 async def upload_document(file: UploadFile = File(...)) -> dict:
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF uploads are accepted.")

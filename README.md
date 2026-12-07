@@ -1170,3 +1170,60 @@ Remember: I am learning while building this project. Explain the important decis
 Our objective is to build a technically sound, reproducible, professionally documented Nepali regulatory RAG system that I can confidently demonstrate during AI engineering interviews.
 
 Let's begin with Phase 0.
+
+---
+
+# IMPLEMENTATION STATUS
+
+The project currently includes working implementations for:
+
+- Phase 0 environment inspection and PDF inventory
+- Phase 1 direct PDF extraction, page-level OCR routing, Unicode normalization, and extraction reports
+- Phase 2 SQLAlchemy document registry, audit history, relationships, and Alembic migration
+- Phase 3 hierarchy-aware legal chunking and chunk inspection
+- Phase 4 BGE-M3 CPU embedding smoke testing and Qdrant collection/upsert/search code
+- Phase 5 dense retrieval, actual BM25, RRF hybrid ranking, and applicability filters
+- Phase 6 provider-independent generation, Pydantic output, citation validation, and refusal
+- Phase 7 FastAPI health, chat, upload, document, and evaluation endpoints
+- Phase 8 Next.js TypeScript landing, chat, document, and evaluation routes
+- Phase 9 reproducible evaluation framework with an empty, unverified dataset
+- Phase 10 Docker Compose, Dockerfiles, setup documentation, and security configuration
+
+## Verified commands
+
+```powershell
+cd C:\Users\avina\nepdocs
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\ruff.exe check backend/app backend/migrations tests scripts
+cd frontend
+npm.cmd run build
+```
+
+## Current verified results
+
+- Backend tests: 27 passed
+- Ruff: all checks passed
+- Frontend: Next.js 16 production build passed
+- BGE-M3 smoke test: 1024-dimensional vectors for Nepali and English text
+- Evaluation metrics: not measured; dataset is empty
+- Docker runtime: not installed in the current environment
+- Nepali Tesseract language data: not installed in the current environment
+- Live PostgreSQL/Qdrant services: not started in the current environment
+
+## Run the backend locally
+
+```powershell
+cd C:\Users\avina\nepdocs
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Swagger: `http://127.0.0.1:8000/docs`
+
+## Run the frontend locally
+
+```powershell
+cd C:\Users\avina\nepdocs\frontend
+npm.cmd run dev
+```
+
+Open `http://localhost:3000`.
