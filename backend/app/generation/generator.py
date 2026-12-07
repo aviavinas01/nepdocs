@@ -5,7 +5,6 @@ from app.generation.llm import LlmProvider
 from app.generation.prompts import SYSTEM_PROMPT, build_user_prompt
 from app.schemas.response import GroundedAnswer
 
-
 REFUSAL = GroundedAnswer(
     answer="उपलब्ध प्रमाणमा यो प्रश्नको विश्वसनीय उत्तर दिन पर्याप्त आधार भेटिएन।",
     fiscal_year=None,
